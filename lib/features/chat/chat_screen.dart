@@ -22,18 +22,10 @@ class _ChatScreenState extends State<ChatScreen> {
     if (text.trim().isEmpty) return;
     controller.send(text);
     _ctrl.clear();
-    _scrollToEnd();
-  }
-
-  void _scrollToEnd() {
+    // Esperar un milisegundo y scrollear
     Future.delayed(const Duration(milliseconds: 200), () {
-      if (_scroll.hasClients) {
-        _scroll.animateTo(
-          _scroll.position.maxScrollExtent,
-          duration: const Duration(milliseconds: 300),
-          curve: Curves.easeOut,
-        );
-      }
+      _scroll.animateTo(_scroll.position.maxScrollExtent + 120,
+          duration: const Duration(milliseconds: 300), curve: Curves.easeOut);
     });
   }
 
